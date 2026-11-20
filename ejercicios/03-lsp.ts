@@ -1,11 +1,13 @@
-class Rectangle {
-  constructor(protected width: number, protected height: number) {}
+interface Shape {
+  area(): number;
+}
 
-  setWidth(width: number): void {
+class Rectangle implements Shape {
+  private width: number;
+  private height: number;
+
+  constructor(width: number, height: number) {
     this.width = width;
-  }
-
-  setHeight(height: number): void {
     this.height = height;
   }
 
@@ -14,23 +16,21 @@ class Rectangle {
   }
 }
 
-class Square extends Rectangle {
-  setWidth(width: number): void {
-    this.width = width;
-    this.height = width;
+class Square implements Shape {
+  private side: number;
+
+  constructor(side: number) {
+    this.side = side;
   }
 
-  setHeight(height: number): void {
-    this.width = height;
-    this.height = height;
+  area(): number {
+    return this.side * this.side;
   }
 }
 
-function resizeRectangle(rectangle: Rectangle): void {
-  rectangle.setWidth(5);
-  rectangle.setHeight(10);
-  console.log(`Area esperada: 50. Area obtenida: ${rectangle.area()}`);
+function printArea(shape: Shape): void {
+  console.log(`area: ${shape.area()}`);
 }
 
-resizeRectangle(new Rectangle(1, 1));
-resizeRectangle(new Square(1, 1));
+printArea(new Rectangle(5, 10));
+printArea(new Square(5));

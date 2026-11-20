@@ -1,18 +1,23 @@
-type PaymentType = "card" | "cash";
+interface PaymentMethod {
+  pay(amount: number): void;
+}
 
-class PaymentProcessor {
-  pay(type: PaymentType, amount: number): void {
-    switch (type) {
-      case "card":
-        console.log(`Pagando $${amount} con tarjeta`);
-        break;
-      case "cash":
-        console.log(`Pagando $${amount} en efectivo`);
-        break;
-      default:
-        throw new Error("Medio de pago no soportado");
-    }
+class CardPayment implements PaymentMethod {
+  pay(amount: number): void {
+    console.log(`pagando $${amount} con tarjeta`);
   }
 }
 
-new PaymentProcessor().pay("card", 100);
+class CashPayment implements PaymentMethod {
+  pay(amount: number): void {
+    console.log(`pagando $${amount} en efectivo`);
+  }
+}
+
+class PaymentProcessor {
+  pay(method: PaymentMethod, amount: number): void {
+    method.pay(amount);
+  }
+}
+
+new PaymentProcessor().pay(new CardPayment(), 100);

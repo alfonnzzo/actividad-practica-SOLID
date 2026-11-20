@@ -3,19 +3,50 @@ interface User {
   email: string;
 }
 
-class UserManager {
-  users: User[] = [];
-
-  register(username: string, email: string): string {
+class UserValidator {
+  validate(email: string): void {
     if (!email.includes("@")) {
-      throw new Error("El correo no es valido");
+      throw new Error("el correo no es valido");
     }
-
-    this.users.push({ username, email });
-    return this.sendWelcomeEmail(email);
-  }
-
-  private sendWelcomeEmail(email: string): string {
-    return `Email enviado a ${email}`;
   }
 }
+
+class UserRepository {
+  private users: User[] = [];
+
+  save(user: User): void {
+    this.users.push(user);
+  }
+}
+
+class EmailService {
+  sendWelcomeEmail(email: string): string {
+    return `email enviado a ${email}`;
+  }
+}
+
+class UserRegistrationService {
+  private validator: UserValidator;
+  private repository: UserRepository;
+  private emailService: EmailService;
+
+  constructor(validator: UserValidator, repository: UserRepository, emailService: EmailService) {
+    this.validator = validator;
+    this.repository = repository;
+    this.emailService = emailService;
+  }
+
+  register(username: string, email: string): string {
+    this.validator.validate(email);
+    this.repository.save({ username, email });
+    return this.emailService.sendWelcomeEmail(email);
+  }
+}
+
+const registrationService = new UserRegistrationService(
+  new UserValidator(),
+  new UserRepository(),
+  new EmailService(),
+);
+
+console.log(registrationService.register("ana", "ana@ejemplo.com"));

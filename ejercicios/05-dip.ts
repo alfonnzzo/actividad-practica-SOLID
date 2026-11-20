@@ -1,16 +1,30 @@
-class EmailSender {
-  send(to: string, message: string): void {
-    console.log(`Correo para ${to}: ${message}`);
+interface Notifier {
+  notify(to: string, message: string): void;
+}
+
+class EmailSender implements Notifier {
+  notify(to: string, message: string): void {
+    console.log(`correo para ${to}: ${message}`);
+  }
+}
+
+class SmsSender implements Notifier {
+  notify(to: string, message: string): void {
+    console.log(`SMS para ${to}: ${message}`);
   }
 }
 
 class OrderService {
-  createOrder(customerEmail: string): void {
-    console.log("Pedido creado");
+  private notifier: Notifier;
 
-    const emailSender = new EmailSender();
-    emailSender.send(customerEmail, "Tu pedido fue creado");
+  constructor(notifier: Notifier) {
+    this.notifier = notifier;
+  }
+
+  createOrder(customerEmail: string): void {
+    console.log("pedido creado");
+    this.notifier.notify(customerEmail, "tu pedido fue creado");
   }
 }
 
-new OrderService().createOrder("ana@example.com");
+new OrderService(new EmailSender()).createOrder("ana@ejemplo.com");
